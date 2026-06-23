@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Industrial IoT Edge Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Line 1</p>
+        <h1>Industrial IoT Edge Monitor</h1>
+      </div>
+      <div class="status-strip">
+        <span id="connectionState" class="pill pill-warn">Connecting</span>
+        <span id="deviceCount" class="metric">0 devices</span>
+        <span id="alertCount" class="metric">0 alerts</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel device-panel">
+        <div class="panel-header">
+          <h2>Machines</h2>
+          <button id="refreshButton" type="button" title="Refresh">Refresh</button>
+        </div>
+        <div id="deviceGrid" class="device-grid"></div>
+      </section>
+
+      <section class="panel chart-panel">
+        <div class="panel-header">
+          <h2 id="selectedDeviceTitle">Temperature Trend</h2>
+          <span id="selectedDeviceMeta" class="muted">No device selected</span>
+        </div>
+        <canvas id="trendChart" width="900" height="320" aria-label="Temperature trend chart"></canvas>
+      </section>
+
+      <section class="panel alert-panel">
+        <div class="panel-header">
+          <h2>Recent Alerts</h2>
+          <span class="muted">Latest 10</span>
+        </div>
+        <div id="alertList" class="alert-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
